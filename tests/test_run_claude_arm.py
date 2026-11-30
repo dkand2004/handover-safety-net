@@ -87,3 +87,9 @@ def test_real_run_refuses_to_start_without_limits_or_key(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.setattr(R, "ROOT", Path("/nonexistent"))                             # so no .env is read
     with pytest.raises(SystemExit): R.main()                                         # no key
+
+
+def test_runner_always_names_utf8_so_windows_cannot_corrupt_notes():
+    import re
+    code = (ROOT / "src/run_claude_arm.py").read_text(encoding="utf-8")
+    assert not re.search(r"\.read_text\(\)", code) and not re.search(r"\.write_text\((?![^\n]*encoding=)", code)

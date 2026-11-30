@@ -149,21 +149,21 @@ def run(notes, variant, run_id, max_calls, max_cost, call=None, outroot=None):
         if calls >= max_calls or spent >= max_cost:
             print(f"STOP: reached the limit (calls {calls}/{max_calls}, spent ${spent:.4f}/{max_cost}). Remaining notes were not run.")
             break
-        note = (ROOT / "data" / "synthetic_notes" / f"{n}.md").read_text()
+        note = (ROOT / "data" / "synthetic_notes" / f"{n}.md").read_text(encoding="utf-8")
         resp = call(note, variant)
         calls += 1
         u_in, u_out = resp.usage.input_tokens, resp.usage.output_tokens
         spent += cost_usd(u_in, u_out)
         if resp.stop_reason == "refusal" or not any(b.type == "text" for b in resp.content):
-            report.append((n, "REFUSED or no text", u_in, u_out)); (rdir / f"{n}.json").write_text(json.dumps(resp.model_dump(mode="json"), indent=1, default=str)); continue
+            report.append((n, "REFUSED or no text", u_in, u_out)); (rdir / f"{n}.json").write_text(json.dumps(resp.model_dump(mode="json"), indent=1, default=str), encoding="utf-8"); continue
         data = json.loads(next(b.text for b in resp.content if b.type == "text"))
         text = render(data["items"])
-        (sdir / f"{n}.md").write_text(text + "\n")
+        (sdir / f"{n}.md").write_text(text + "\n", encoding="utf-8")
         raw = {"note": n, "variant": variant, "run": run_id, "when": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                "model_requested": MODEL, "model_served": getattr(resp, "model", None), "effort": EFFORT, "stop_reason": resp.stop_reason,
                "usage_in": u_in, "usage_out": u_out, "cost_usd": cost_usd(u_in, u_out), "quote_misses": quote_misses(note, data["items"]),
                "response": resp.model_dump(mode="json")}
-        (rdir / f"{n}.json").write_text(json.dumps(raw, indent=1, default=str))
+        (rdir / f"{n}.json").write_text(json.dumps(raw, indent=1, default=str), encoding="utf-8")
         report.append((n, f"{words(text)}/{budget_for(note)} words", u_in, u_out, len(raw["quote_misses"])))
     print(f"calls {calls}, spent ${spent:.4f} (price list: ${PRICE_IN}/${PRICE_OUT} per million tokens in/out)")
     for r in report: print("  ", *r)
@@ -184,7 +184,7 @@ def main():
         tot = 0.0
         print(f"DRY RUN (no network, no key, no cost). Model {MODEL}, effort {EFFORT}, variant {a.variant}.")
         for n in notes:
-            note = (ROOT / "data" / "synthetic_notes" / f"{n}.md").read_text()
+            note = (ROOT / "data" / "synthetic_notes" / f"{n}.md").read_text(encoding="utf-8")
             tin, tout, c = estimate(note, a.variant); tot += c
             print(f"  {n}: budget {budget_for(note)} words, est. {tin} tokens in, up to {tout} out, up to ${c:.3f}")
         print(f"Rough upper-bound estimate for {len(notes)} calls: ${tot:.2f} (a guess; the pilot gives real numbers).")
