@@ -82,3 +82,15 @@ The rules are general handover rules (from the 13 failure modes in `docs/problem
 3. Run the minimal-prompt ablation as well (cheap, adds an honest comparison)?
 4. Over-budget handling: flag only (my proposal), or allow one automatic retry?
 5. Effort: `medium` (proposal) or `high`?
+
+## 9. Decisions made by the owner (30/11/2026: "go with your picks")
+1. Schema and rendering rule approved. 2. Ten prompt rules approved. 3. Minimal-prompt ablation: yes.
+4. Over-budget: flag only, no retry. 5. Effort: medium. 6. Model: Sonnet 5.5 (`claude-sonnet-5-5`), fixed across arms.
+Key handling and spending cap: see `docs/running_the_arms.md` (to be written with the runner), not decided yet.
+
+## 10. Improvements added to the plan (30/11/2026)
+- Pilot first: run 3 notes (N05, N16, N18) and read every output before the full run.
+- Dry-run mode that prints token counts and the cost estimate without calling the API, and a hard stop in the runner after a fixed number of calls or tokens.
+- Save every raw API response (model ID actually served, date, usage, any fallback) next to the summary, so the run can be audited.
+- Check every `source_quote` against the note automatically; a quote that is not in the note is reported as a possible invention (an extra, free metric).
+- Optional (not decided): the same prompt on Haiku 5.5 as a cheaper, smaller-model comparison.

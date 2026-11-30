@@ -15,7 +15,8 @@
 - [x] Pilot: N05, N10 and N11 with answer keys (N05 clinically reviewed by the owner and updated)
 - [x] All 18 notes and keys drafted and clinically reviewed by the owner (N16-N18 approved 27/11/2026, no changes)
 - [x] Rule-based baseline (src/baseline.py), shared 40% word budget (src/budget.py) and scorer (src/score_arm.py): results/baseline_summary.md (unbudgeted comparison: results/baseline_unbudgeted_summary.md)
-- [ ] Claude arm, hybrid arm, real runs, human review, results
+- [x] Hybrid lock and patch rules (src/hybrid_lock.py), locked-only sanity check in docs/hybrid_arm_design.md
+- [ ] Claude arm runner (pilot on 3 notes first), hybrid writer step, real runs, human review, results
 
 ## Decisions made (28/11/2026)
 - Stale-ARP matcher left as is (1A); count human-overturned "altered" flags in the results.
