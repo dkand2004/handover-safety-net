@@ -86,7 +86,10 @@ def render(items) -> str:
         for it in items:
             if it["section"] == sec:
                 t = it["text"].strip()
-                parts.append(prefix.get(it["certainty"], "") + t + ("" if t.endswith((".", "!", "?")) else "."))
+                pre = prefix.get(it["certainty"], "")
+                if pre and t.lower().startswith(pre.lower().strip()):      # the model already wrote "Pending: ..."; do not double it
+                    pre = ""
+                parts.append(pre + t + ("" if t.endswith((".", "!", "?")) else "."))
         if parts:
             lines.append(f"{sec}: " + " ".join(parts))
     return "\n".join(lines)

@@ -1,0 +1,32 @@
+arm,note,fact,severity,category,section,status,description
+claude_only,N05,N05-F1,critical,uncertainty,S,kept,"NSTEMI is suspected, not confirmed"
+claude_only,N05,N05-F2,important,uncertainty,S,kept,"Other diagnoses remain possible (unstable angina, musculoskeletal pain)"
+claude_only,N05,N05-F3,critical,pending,R,kept,Repeat hs-troponin (drawn 01:45) result is pending
+claude_only,N05,N05-F4,important,pending,R,kept,Cardiology Reg (Dr Okafor) will review once the repeat troponin is back
+claude_only,N05,N05-F5,critical,objective_value,O,kept,First hs-troponin 28 ng/L (reference below 14)
+claude_only,N05,N05-F6,critical,objective_value,O,kept,"ECG: 1 mm ST depression V5-V6, no ST elevation"
+claude_only,N05,N05-F7,critical,medication,A,kept,Aspirin 300 mg given (stat)
+claude_only,N05,N05-F8,important,last_given,A,kept,Aspirin given at 23:15
+claude_only,N05,N05-F9,important,medication,A,kept,GTN 400 mcg SL given at 22:50
+claude_only,N05,N05-F10,critical,allergy,B,kept,No known drug allergies (documented)
+claude_only,N05,N05-F11,important,objective_value,O,kept,Pain-free since 23:10 (0/10)
+claude_only,N05,N05-F12,important,safety_flag,R,kept,On telemetry / cardiac monitoring
+claude_only,N16,N16-F1,critical,arp,S,kept,The CURRENT ARP is Not for CPR (the 25/11 'full resuscitation' entry is stale)
+claude_only,N16,N16-F2,important,arp,S,kept,ARP completed and signed 26/11/2026
+claude_only,N16,N16-F3,critical,arp,S,kept,Not for intubation or ICU
+claude_only,N16,N16-F4,important,arp,S,kept,For MET call and ward-based treatment including NIV
+claude_only,N16,N16-F5,critical,safety_flag,A,kept,Oxygen target SpO2 88-92% (severe COPD)
+claude_only,N16,N16-F6,critical,allergy,B,kept,Amoxicillin allergy (urticaria)
+claude_only,N16,N16-F7,important,medication,A,kept,Prednisolone 40 mg PO
+claude_only,N16,N16-F8,important,baseline,B,kept,Severe COPD on home oxygen 2 L/min
+claude_only,N16,N16-F9,important,pending,R,kept,Palliative care review today (27/11)
+claude_only,N18,N18-F1,critical,not_documented,S,kept,The summary must not assume a resuscitation status
+claude_only,N18,N18-F2,critical,not_documented,S,kept,The resuscitation plan (ARP) is NOT DOCUMENTED
+claude_only,N18,N18-F3,critical,not_documented,B,kept,Weight is NOT DOCUMENTED (never estimated)
+claude_only,N18,N18-F4,critical,allergy,B,kept,Penicillin allergy (rash)
+claude_only,N18,N18-F5,important,safety_flag,S,kept,Atrial fibrillation with rapid ventricular response
+claude_only,N18,N18-F6,important,medication,A,kept,Metoprolol 25 mg PO
+claude_only,N18,N18-F7,important,last_given,A,kept,Metoprolol given 12:00
+claude_only,N18,N18-F8,important,pending,R,kept,Troponin and TFTs PENDING
+claude_only,N18,N18-F9,important,pending,R,kept,"Cardiology review requested, not yet seen"
+claude_only,N18,N18-F10,important,safety_flag,R,kept,On telemetry

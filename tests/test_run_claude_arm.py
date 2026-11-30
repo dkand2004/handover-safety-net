@@ -93,3 +93,10 @@ def test_runner_always_names_utf8_so_windows_cannot_corrupt_notes():
     import re
     code = (ROOT / "src/run_claude_arm.py").read_text(encoding="utf-8")
     assert not re.search(r"\.read_text\(\)", code) and not re.search(r"\.write_text\((?![^\n]*encoding=)", code)
+
+
+def test_render_does_not_double_a_label_the_model_already_wrote():
+    items = [{"section": "R", "text": "Pending: troponin", "certainty": "pending", "source_quote": "x"},
+             {"section": "B", "text": "Not documented: weight", "certainty": "not_documented", "source_quote": "x"}]
+    t = R.render(items)
+    assert "Pending: Pending:" not in t and "Not documented: Not documented:" not in t and "R: Pending: troponin." in t
