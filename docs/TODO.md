@@ -23,3 +23,4 @@
 - Build the rule-based baseline first (2A). Hybrid design 5A: rules lock safety items verbatim, Claude writes around them, final rule pass re-adds anything missing. Rules must never read the answer keys.
 - Model for the Claude arm (tentative): Sonnet 5.5 (`claude-sonnet-5-5`), kept fixed across arms. Key handling still to decide.
 - Word budget decided 28/11/2026: each summary may use at most 40% of the note's words (rounded down to a multiple of 5); applies to every arm; over-budget summaries are flagged in the results.
+- Claude-arm runner written 30/11/2026 (`src/run_claude_arm.py`): dry run by default, real run needs --run with --max-calls and --max-cost hard stops; tested with a fake client only. Network check: api.anthropic.com is reachable from the session (401 without a key, as expected). NEXT: owner creates the key; pilot on N05, N16, N18; read outputs; then the full run.
