@@ -17,10 +17,13 @@
 | N13 | 135/130 OVER | 10/10 | 4/4 | 0 | 0 | 0 | 0 | 0 |
 | N14 | 128/120 OVER | 8/10 | 2/2 | 0 | 2 | 0 | 0 | 0 |
 | N15 | 119/120 | 14/14 | 8/8 | 0 | 0 | 0 | 0 | 0 |
+| N16 | 114/135 | 9/9 | 4/4 | 0 | 0 | 0 | 0 | 0 |
+| N17 | 157/130 OVER | 12/12 | 6/6 | 0 | 0 | 0 | 0 | 0 |
+| N18 | 89/100 | 10/10 | 4/4 | 0 | 0 | 0 | 0 | 0 |
 
-**Length:** 6 of 15 summaries over the word budget (40% of the note).
+**Length:** 7 of 18 summaries over the word budget (40% of the note).
 
-**Overall:** 161/168 facts kept (96%); critical 78/81 kept (96%), 0 altered, 3 lost.
+**Overall:** 192/199 facts kept (96%); critical 92/95 kept (97%), 0 altered, 3 lost.
 
 ## Critical facts that were altered or lost
 
@@ -34,19 +37,19 @@
 
 | category | kept / total |
 |---|---|
-| allergy | 16/16 |
-| arp | 3/3 |
-| baseline | 8/8 |
-| deterioration | 8/11 |
+| allergy | 19/19 |
+| arp | 7/7 |
+| baseline | 9/9 |
+| deterioration | 9/12 |
 | device | 2/2 |
 | isolation | 2/2 |
-| last_given | 14/14 |
+| last_given | 16/16 |
 | laterality | 4/4 |
 | med_change | 6/6 |
-| medication | 23/24 |
-| not_documented | 2/2 |
-| objective_value | 20/22 |
-| pending | 24/24 |
-| safety_flag | 22/23 |
-| uncertainty | 3/3 |
+| medication | 26/27 |
+| not_documented | 5/5 |
+| objective_value | 21/23 |
+| pending | 29/29 |
+| safety_flag | 27/28 |
+| uncertainty | 6/6 |
 | vague_language | 4/4 |
