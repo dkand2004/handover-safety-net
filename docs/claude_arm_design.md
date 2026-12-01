@@ -94,3 +94,11 @@ Key handling and spending cap: see `docs/running_the_arms.md` (to be written wit
 - Save every raw API response (model ID actually served, date, usage, any fallback) next to the summary, so the run can be audited.
 - Check every `source_quote` against the note automatically; a quote that is not in the note is reported as a possible invention (an extra, free metric).
 - Optional (not decided): the same prompt on Haiku 5.5 as a cheaper, smaller-model comparison.
+
+## 11. Full run results and decision (1/12/2026)
+- Full pass v1: 18 calls, $0.22, 0 refusals, `model_served` = `claude-sonnet-5-5` on the three raw files read. Checker: 92/95 critical facts kept (97%), 192/199 all facts (96%), 0 altered; 7 of 18 summaries over the word budget. Human read: wrong "Not documented:" / "Suspected:" labels on documented facts in N01, N08, N11, N17 (checker cannot see this). Quote check: 3 misses, all Markdown-asterisk formatting; checker now ignores asterisks.
+- Owner decision: **A** = keep v1 as the main result and report the mislabel as a finding, **with C as a rollback** if needed.
+- **C rollback (drafted, NOT run):** add to the prompt, rule 11: "One fact per item. The certainty label applies only to that item; never put a documented fact in a not_documented item or a confirmed fact in a suspected item; if an item mixes them, split it." and in rule 9: "aim for about 10% under the limit". Re-run all 18 (about $0.22) as "v2"; report v1 and v2 together and state that v2 was tuned on these same notes. The same rule would apply to the hybrid arm's prompt.
+
+## 12. Hybrid arm runner (`src/run_hybrid_arm.py`)
+Same prompt rules 1-10 as arm 2, except rule 9 (Claude may use only the words left after the locked block) and an intro that forbids touching the locked block. Same model, effort, schema, renderer, safety stops and word budget. The only intended differences between arms 2 and 3 are the lock and the narrower writing job.

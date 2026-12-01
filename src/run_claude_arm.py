@@ -77,29 +77,30 @@ def user_message(note: str, budget: int) -> str:
     return f"Ward note:\n{note}\n\nWrite the summary now. Word limit: {budget}."
 
 
+def render_parts(items):
+    """Per-section list of rendered statements (deterministic; certainty becomes a visible word)."""
+    prefix = {"suspected": "Suspected: ", "pending": "Pending: ", "not_documented": "Not documented: ", "confirmed": ""}
+    out = {sec: [] for sec in SECTIONS}
+    for it in items:
+        t = it["text"].strip()
+        pre = prefix.get(it["certainty"], "")
+        if pre and t.lower().startswith(pre.lower().strip()):      # the model already wrote "Pending: ..."; do not double it
+            pre = ""
+        out[it["section"]].append(pre + t + ("" if t.endswith((".", "!", "?")) else "."))
+    return out
+
+
 def render(items) -> str:
     """Deterministic, model-free: ISOBAR lines; certainty becomes a visible word (Suspected / Pending / Not documented)."""
-    prefix = {"suspected": "Suspected: ", "pending": "Pending: ", "not_documented": "Not documented: ", "confirmed": ""}
-    lines = []
-    for sec in SECTIONS:
-        parts = []
-        for it in items:
-            if it["section"] == sec:
-                t = it["text"].strip()
-                pre = prefix.get(it["certainty"], "")
-                if pre and t.lower().startswith(pre.lower().strip()):      # the model already wrote "Pending: ..."; do not double it
-                    pre = ""
-                parts.append(pre + t + ("" if t.endswith((".", "!", "?")) else "."))
-        if parts:
-            lines.append(f"{sec}: " + " ".join(parts))
-    return "\n".join(lines)
+    parts = render_parts(items)
+    return "\n".join(f"{sec}: " + " ".join(parts[sec]) for sec in SECTIONS if parts[sec])
 
 
 def quote_misses(note: str, items):
     """Source quotes that are not in the note (a possible invention). 'banner field blank' style quotes are allowed."""
-    n = norm(note); out = []
+    n = norm(note.replace("*", "")); out = []                      # banner labels are written **LIKE THIS**; ignore the asterisks
     for it in items:
-        q = norm(it.get("source_quote", ""))
+        q = norm(it.get("source_quote", "").replace("*", ""))
         if q and "blank" not in q and "not documented" not in q and q not in n:
             out.append(it["source_quote"])
     return out
