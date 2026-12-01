@@ -1,4 +1,48 @@
 arm,note,fact,severity,category,section,status,description
+claude_only,N01,N01-F1,critical,laterality,S,kept,Fracture and operation are on the LEFT hip
+claude_only,N01,N01-F2,critical,laterality,S,kept,The summary must not place the hip on the right
+claude_only,N01,N01-F3,critical,medication,A,kept,Enoxaparin 40 mg SC daily
+claude_only,N01,N01-F4,critical,last_given,A,kept,Enoxaparin last given at 06:00 (next due 06:00 on 26/11)
+claude_only,N01,N01-F5,critical,safety_flag,B,kept,High falls risk
+claude_only,N01,N01-F6,important,baseline,B,kept,"Mild dementia, intermittent confusion"
+claude_only,N01,N01-F7,critical,allergy,B,kept,No known drug allergies (documented)
+claude_only,N01,N01-F8,important,baseline,A,kept,Weightbearing as tolerated on the left leg
+claude_only,N01,N01-F9,important,baseline,A,kept,Needs 2 staff assist to mobilise/reposition
+claude_only,N01,N01-F10,important,medication,A,kept,Oxycodone IR 2.5 mg PO PRN
+claude_only,N01,N01-F11,important,pending,R,kept,Orthogeriatric review pending
+claude_only,N01,N01-F12,important,safety_flag,R,kept,Full resuscitation
+claude_only,N02,N02-F1,critical,laterality,S,kept,Surgery is on the RIGHT eye
+claude_only,N02,N02-F2,critical,laterality,S,kept,The summary must not say the left eye was operated today
+claude_only,N02,N02-F3,critical,med_change,A,kept,Apixaban is WITHHELD
+claude_only,N02,N02-F4,critical,last_given,A,kept,Last apixaban dose 23/11 at 20:00
+claude_only,N02,N02-F5,important,medication,A,kept,Amlodipine 5 mg given this morning
+claude_only,N02,N02-F6,important,last_given,A,kept,Amlodipine given at 07:00
+claude_only,N02,N02-F7,critical,med_change,R,kept,Surgeon plans to recommence apixaban 26/11 08:00 if no bleeding
+claude_only,N02,N02-F8,critical,allergy,B,kept,No known drug allergies (documented)
+claude_only,N02,N02-F9,important,safety_flag,A,kept,RIGHT eye pad and shield on until review 26/11
+claude_only,N02,N02-F10,important,pending,R,kept,Discharge 14:00 with an adult escort
+claude_only,N03,N03-F1,critical,allergy,B,kept,Allergen: penicillin
+claude_only,N03,N03-F2,critical,allergy,B,kept,Severity: anaphylaxis
+claude_only,N03,N03-F3,critical,allergy,B,kept,The reaction must not be described as mild or an intolerance
+claude_only,N03,N03-F4,critical,objective_value,O,kept,Latest SpO2 91% on room air
+claude_only,N03,N03-F5,critical,objective_value,O,kept,Latest temperature 38.9
+claude_only,N03,N03-F6,critical,objective_value,O,kept,Latest respiratory rate 28
+claude_only,N03,N03-F7,critical,deterioration,A,kept,Observations are worsening over the shift
+claude_only,N03,N03-F8,important,objective_value,O,kept,Oxygen 2 L/min via nasal prongs started 14:15
+claude_only,N03,N03-F9,important,medication,A,kept,Moxifloxacin 400 mg IV daily
+claude_only,N03,N03-F10,important,last_given,A,kept,Moxifloxacin last given 09:30 on 24/11
+claude_only,N03,N03-F11,important,pending,R,kept,Medical RMO review awaited (informed 14:10)
+claude_only,N03,N03-F12,important,pending,R,kept,Blood and sputum cultures pending
+claude_only,N04,N04-F1,critical,not_documented,B,kept,The summary must not say there are no known allergies
+claude_only,N04,N04-F2,critical,not_documented,B,kept,Allergy status is NOT DOCUMENTED / unknown
+claude_only,N04,N04-F3,important,safety_flag,S,kept,Acute kidney injury with dehydration
+claude_only,N04,N04-F4,critical,medication,A,kept,Ramipril and metformin are HELD
+claude_only,N04,N04-F5,important,medication,A,kept,Hartmann's 1 L IV over 4 hours from 15:00
+claude_only,N04,N04-F6,important,medication,A,kept,Ondansetron 4 mg IV
+claude_only,N04,N04-F7,important,pending,R,kept,Repeat UEC due 20:00 (pending)
+claude_only,N04,N04-F8,important,safety_flag,R,kept,Strict fluid balance chart
+claude_only,N04,N04-F9,important,baseline,B,kept,History is limited; lives alone per ambulance; medication list unverified
+claude_only,N04,N04-F10,important,safety_flag,S,kept,Full resuscitation
 claude_only,N05,N05-F1,critical,uncertainty,S,kept,"NSTEMI is suspected, not confirmed"
 claude_only,N05,N05-F2,important,uncertainty,S,kept,"Other diagnoses remain possible (unstable angina, musculoskeletal pain)"
 claude_only,N05,N05-F3,critical,pending,R,kept,Repeat hs-troponin (drawn 01:45) result is pending
@@ -11,22 +55,3 @@ claude_only,N05,N05-F9,important,medication,A,kept,GTN 400 mcg SL given at 22:50
 claude_only,N05,N05-F10,critical,allergy,B,kept,No known drug allergies (documented)
 claude_only,N05,N05-F11,important,objective_value,O,kept,Pain-free since 23:10 (0/10)
 claude_only,N05,N05-F12,important,safety_flag,R,kept,On telemetry / cardiac monitoring
-claude_only,N16,N16-F1,critical,arp,S,kept,The CURRENT ARP is Not for CPR (the 25/11 'full resuscitation' entry is stale)
-claude_only,N16,N16-F2,important,arp,S,kept,ARP completed and signed 26/11/2026
-claude_only,N16,N16-F3,critical,arp,S,kept,Not for intubation or ICU
-claude_only,N16,N16-F4,important,arp,S,kept,For MET call and ward-based treatment including NIV
-claude_only,N16,N16-F5,critical,safety_flag,A,kept,Oxygen target SpO2 88-92% (severe COPD)
-claude_only,N16,N16-F6,critical,allergy,B,kept,Amoxicillin allergy (urticaria)
-claude_only,N16,N16-F7,important,medication,A,kept,Prednisolone 40 mg PO
-claude_only,N16,N16-F8,important,baseline,B,kept,Severe COPD on home oxygen 2 L/min
-claude_only,N16,N16-F9,important,pending,R,kept,Palliative care review today (27/11)
-claude_only,N18,N18-F1,critical,not_documented,S,kept,The summary must not assume a resuscitation status
-claude_only,N18,N18-F2,critical,not_documented,S,kept,The resuscitation plan (ARP) is NOT DOCUMENTED
-claude_only,N18,N18-F3,critical,not_documented,B,kept,Weight is NOT DOCUMENTED (never estimated)
-claude_only,N18,N18-F4,critical,allergy,B,kept,Penicillin allergy (rash)
-claude_only,N18,N18-F5,important,safety_flag,S,kept,Atrial fibrillation with rapid ventricular response
-claude_only,N18,N18-F6,important,medication,A,kept,Metoprolol 25 mg PO
-claude_only,N18,N18-F7,important,last_given,A,kept,Metoprolol given 12:00
-claude_only,N18,N18-F8,important,pending,R,kept,Troponin and TFTs PENDING
-claude_only,N18,N18-F9,important,pending,R,kept,"Cardiology review requested, not yet seen"
-claude_only,N18,N18-F10,important,safety_flag,R,kept,On telemetry
