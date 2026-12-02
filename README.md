@@ -68,7 +68,7 @@ The Claude and hybrid arms need **your own Anthropic API key** in `.env` (copy `
 python src/run_claude_arm.py --run --max-calls 18 --max-cost 0.60
 python src/run_hybrid_arm.py --run --max-calls 18 --max-cost 0.60
 ```
-The whole experiment (about 110 calls on Claude Sonnet 5.5, including the pilots) cost roughly US$1.40. Windows steps: [`docs/laptop_run_steps.md`](docs/laptop_run_steps.md). A plain-language teaching guide is in [`docs/how_it_works.md`](docs/how_it_works.md).
+The whole experiment (about 130 calls on Claude Sonnet 5.5, including the pilots) cost roughly US$1.40. Windows steps: [`docs/laptop_run_steps.md`](docs/laptop_run_steps.md). A plain-language teaching guide is in [`docs/how_it_works.md`](docs/how_it_works.md).
 
 ## Repo structure
 | Folder | Purpose |
