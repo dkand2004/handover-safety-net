@@ -1,39 +1,84 @@
 # Handover Safety Net
 
-> NLP handover assistant that turns synthetic clinical notes into SBAR summaries and checks whether safety-critical details survive.
+**Can a few lines of rules make AI-written nursing handover summaries safer?**
+A small, honest experiment on 18 **synthetic** ward notes: it measures which safety-critical facts survive when a note is squeezed into a short ISOBAR handover summary, with and without an AI model.
 
-**Status:** 🚧 In progress (started 18 Nov 2026).
+> **Not a clinical tool.** A research and portfolio prototype. All patients, hospitals and notes are fictional. It must never be used for real patient care.
 
-## The healthcare problem
-_To be written (see `docs/problem_onepager.md`): information is lost or distorted when care is handed over between clinicians._
+## The problem
+At handover a long record becomes a short summary, and details get lost, changed or misread: an allergy, a dose, a resuscitation plan, a "suspected" diagnosis turned into a fact, "not documented" read as "no". AI summarisers are usually judged on how well the text reads. Harm comes from what is missing or wrong, so this project measures that directly. (Background and evidence status: [`docs/problem_onepager.md`](docs/problem_onepager.md).)
 
-## What this project does
-1. Takes a **synthetic** clinical note and produces an **ISOBAR** handover summary
-   (Identification, Situation and status, Observation, Background and history, Assessment and actions,
-   Responsibility and risk management), the framework defined in the Australian OSSIE Guide (ACSQHC, 2010).
-2. Does this three ways: a **rule-based** baseline, a **Claude API** version, and a **hybrid** (code extracts critical facts, Claude writes only the narrative).
-3. Runs an automatic **safety-critical element check**: did the summary keep allergies, resuscitation
-   status, falls risk, anticoagulants, a deterioration (Q-ADDS) trigger, and, for eye surgery, the correct eye?
-4. Compares the three methods on how often critical items are kept, altered or lost.
+## What I built
+- **18 synthetic ward notes** in an Australian (Queensland-style) ward-note format, each built around one or more known handover failure modes (wrong side, stale resuscitation plan, withheld anticoagulant, unsafe abbreviation, pending result, and so on). Two were written by the author from nursing practice; 16 were drafted with Claude's help and reviewed by the author. Coverage of the 13 failure modes is in [`docs/scenario_plan.md`](docs/scenario_plan.md).
+- **An answer key per note** (199 facts, 95 of them critical) and an automatic **checker** that scores each fact as *kept*, *altered* or *lost*. It checks doses exactly (with unit), keeps "suspected" marked suspected, lets the most recent entry win, flags invented numbers and unsafe notation such as `U` for units, and is covered by 70 tests.
+- **Three ways to write the summary**, all held to the same word limit (40% of the note):
+  1. **Rule-based baseline**: fixed rules copy what the note says, within the word limit.
+  2. **Claude only**: Claude Sonnet 5.5 writes the summary as structured items, each with a `certainty` field (confirmed, suspected, pending, not documented).
+  3. **Hybrid**: rules *lock* allergies, the current resuscitation plan, weight, medications with last-given times, uncertain diagnoses and pending items word for word; Claude writes only the extra narrative around them.
+- Plus a **minimal-prompt ablation** (Claude with a one-line prompt) to see how much the prompt rules matter.
+
+## Results
+Critical facts kept, out of 95 (strict scoring; Claude arms ran 3 times each):
+
+![Bar chart of critical facts kept by approach: locked block only 75, rule-based baseline 86, Claude with a minimal prompt 89, Claude-only 93.0 (range 92 to 94), Hybrid 93.3 (range 93 to 94), all out of 95.](results/critical_facts_by_arm.png)
+
+| Approach | Critical kept (strict) | Critical kept (lenient\*) | All facts kept (of 199) | Summaries over word limit (per run) |
+|---|---|---|---|---|
+| Locked block only | 75 | 76 | 142 | 0 |
+| Rule-based baseline | 86 | 86 | 178 | 0 |
+| Claude, minimal prompt | 89 | 90 | 185 | 2 |
+| **Claude-only** | **93.0** (92 to 94) | **94.3** | 191.7 | 7, 4, 6 |
+| **Hybrid** | **93.3** (93 to 94) | **94.3** | 189.7 | 3, 4, 4 |
+
+\*Lenient: four "latest Q-ADDS" facts count as kept when the last number in a Q-ADDS sentence is the latest score (the strict check missed trends such as "0, 2, 5, 10"). The same rule is applied to every approach. Full tables: [`results/comparison.md`](results/comparison.md).
+
+**What I found**
+1. **Rules alone protect structured fields but not meaning.** The baseline kept every allergy and last-given time, but altered three critical facts: it copied a stale "full resuscitation" entry, and it turned two "suspected" diagnoses into plain statements.
+2. **The prompt matters.** With a one-line prompt Claude lost doses, last-given times and Q-ADDS values (89 against 93 of 95).
+3. **Locking did not improve accuracy with this model.** Hybrid and Claude-only are tied within run-to-run noise (about 4 to 5 of 199 facts change outcome between runs). Locking did shorten summaries (over the limit 3 to 4 times per run, against 4 to 7) and removed some mislabelled "not documented" lines.
+4. **The lock had a design gap.** It did not lock the reason for admission, so the hybrid lost "LEFT hip" in 2 of 3 runs on one note, which Claude-only never did.
+5. **The checker cannot see everything.** Reading the summaries by hand showed Claude sometimes put documented facts under a "Not documented:" label (for example a high falls risk). That passes the checker but could mislead a reader, so a human review of flagged and sampled items is part of the method.
+
+## Human review
+_In progress: the author is reviewing 49 flagged and randomly sampled items (`results/human_review_sheet.md`). Outcomes will be added here._
+
+## Limits (please read)
+- **18 synthetic notes, one model, one run date (1 Dec 2026).** A prototype and a method, not evidence about real wards.
+- **The notes were built to contain traps**, and the answer keys, prompt and checker were designed by the same people, so scores are probably optimistic.
+- **The checker is wording-based**: it can miss correct paraphrases (hence strict and lenient numbers) and cannot judge whether a summary misleads.
+- **Clinical wording was reviewed by the author, not independently validated.** The 40% word limit was a design choice.
+- Nothing here measures whether clinicians find the summaries useful.
 
 ## Safety, privacy and ethics
-- **Synthetic notes only.** No real patient data, no real hospital names, no screenshots of real systems.
-- **Not a clinical tool.** A research and portfolio prototype; it must never be used for real patient care.
-- AI summaries can omit or invent details. The point of this project is to *measure* that, not to hide it.
-- API keys live only in `.env` (ignored by Git).
+- Synthetic data only; no real patient data, hospital names or screenshots of real systems. See [`docs/ethics_privacy.md`](docs/ethics_privacy.md).
+- The API key lives only in a git-ignored `.env`, and was deleted when the experiment ended. Raw model responses are not committed.
+- Every summary that goes to a model contains only synthetic text.
+
+## Reproduce it
+Everything except the model calls runs offline and free:
+```bash
+pip install -r requirements.txt
+python -m pytest -q                      # 70 tests: checker, keys, baseline, lock, runners (fake client)
+python src/baseline.py && python src/score_arm.py baseline      # rule-based baseline and its score
+python src/compare_arms.py               # rebuild results/comparison.md from the committed summaries
+python src/make_chart.py                 # redraw the chart
+```
+The Claude and hybrid arms need **your own Anthropic API key** in `.env` (copy `.env.example`; never commit it). Both runners do a free dry run by default and need `--max-calls` and `--max-cost` hard stops for a real run, for example:
+```bash
+python src/run_claude_arm.py --run --max-calls 18 --max-cost 0.60
+python src/run_hybrid_arm.py --run --max-calls 18 --max-cost 0.60
+```
+The whole experiment (about 110 calls on Claude Sonnet 5.5, including the pilots) cost roughly US$1.40. Windows steps: [`docs/laptop_run_steps.md`](docs/laptop_run_steps.md). A plain-language teaching guide is in [`docs/how_it_works.md`](docs/how_it_works.md).
 
 ## Repo structure
 | Folder | Purpose |
 |---|---|
-| `data/synthetic_notes/` | Hand-written fictional clinical notes |
-| `data/answer_keys/` | The safety-critical facts each note contains (ground truth) |
-| `src/` | Rule-based baseline, Claude summariser, evaluation |
-| `results/` | Evaluation outputs |
-| `docs/` | One-pager, critical-elements list, ethics notes |
-| `tests/` | Tests for the evaluation logic |
-
-## How to run
-_To be written._
+| `data/synthetic_notes/` | The 18 fictional ward notes |
+| `data/answer_keys/` | The safety-critical facts in each note (ground truth) |
+| `src/` | Checker, baseline, hybrid lock, Claude runners, scoring, comparison and chart |
+| `results/` | Every summary from every arm and run, scores, `comparison.md`, the chart |
+| `docs/` | Problem one-pager, design notes, answer-key format, Q-ADDS reference, teaching guide |
+| `tests/` | 70 tests |
 
 ## Licence
 MIT, see [LICENSE](LICENSE).

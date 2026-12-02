@@ -1,7 +1,6 @@
-# How Project 2 works: a teaching guide (design first; completed as we build)
+# How Project 2 works: a teaching guide
 
-Status: the **design is settled**; the code, notes and results are **not built yet**. Sections marked
-**[TO COMPLETE]** get filled in as each piece is built. Everything here is **synthetic**; this is **not a clinical tool**.
+Status: **built and run** (December 2026). Everything here is **synthetic**; this is **not a clinical tool**.
 
 ---
 
@@ -69,7 +68,13 @@ tool only presents the checklist.
 The hybrid follows a principle from safety engineering: **do not pass facts that cannot be wrong through a
 component that sometimes is.**
 
-**[TO COMPLETE]** exact prompts, the model chosen, and how the hybrid splits the work.
+**The model and settings.** Claude Sonnet 5.5, the same for both Claude approaches, with a medium thinking effort and structured (JSON) output: a list of items, each with a section (I, S, O, B, A or R), a short text, a **certainty** (confirmed, suspected, pending or not documented) and a quote from the note. A small fixed program (not the model) turns the items into text and adds the visible words "Suspected:", "Pending:" or "Not documented:".
+
+**The prompt.** Ten general handover rules: use only what the note says; keep every dose, unit, route and time exactly and write "units" never "U"; keep uncertainty; say "not documented" instead of assuming "no known allergies" or "full resuscitation"; if entries disagree report the current status; list pending results and tasks; do not use vague words such as "stable" without objective values; always include allergies, the resuscitation plan, falls and isolation precautions, devices and the Q-ADDS trend; stay within the word limit. None of the rules names a fact from a particular note. The full text is in `docs/claude_arm_design.md`.
+
+**The word limit.** Every approach may use at most 40% of the note's words. Without a limit, "copy the note" wins easily (the first baseline kept 98% of critical facts while barely summarising).
+
+**How the hybrid splits the work.** Rules copy allergies, the current resuscitation plan (from the record header), weight, each medication with its last-given time, any uncertain diagnosis and the pending items into a *locked block*, word for word. Claude is told what is locked and how many words are left, and writes only new information (latest values, Q-ADDS, baseline, falls risk, what happened this shift). A final check re-adds any locked item that is missing. The locking rules never read the answer keys.
 
 ---
 
@@ -80,20 +85,23 @@ component that sometimes is.**
    become "negative"; suspected items must stay marked suspected; when notes conflict in time, the most recent wins.
 4. We report, per approach and per failure mode, how often each fact was kept, altered or lost.
 
-**[TO COMPLETE]** the scoring code, tests, and results table.
+**The checker** (`src/check_facts.py`) scores each fact as kept, altered or lost with strict rules, and has safeguards: it flags numbers the summary invented and unsafe notation (`U`, trailing zeros), and can require that wordings appear in the same sentence. **70 tests** cover it, including deliberately bad summaries it must catch.
+
+**The results** (18 notes, 199 facts, 95 critical): the rules-only baseline kept 86 critical facts, a one-line Claude prompt 89, Claude with the ten rules about 93 (94.3 with a lenient Q-ADDS rule), and the hybrid about the same. Locking did not beat Claude-only on accuracy with this model, but it shortened summaries. The checker also misses things a person sees (for example documented facts labelled "Not documented:"), so a human reviews flagged and sampled items. Tables and chart: `results/comparison.md` and the README.
 
 ---
 
 ## 7. Setup facts
 - **API key:** a password that lets your code call the model. It lives only in a private `.env` file that Git ignores.
 - **Synthetic notes only** may ever be sent to the model.
-- A model call costs a small amount per note; 15 to 20 notes is cheap.
+- A model call costs about one to two US cents per note on this model; the whole experiment cost roughly US$1.40.
 
 ---
 
 ## 8. Limits (so far)
-- A small set of hand-written notes, written by one person.
-- Not validated by clinicians.
+- 18 notes: two written by the author, sixteen drafted with Claude and reviewed by the author. Built to contain traps, so scores are probably optimistic.
+- One model (Sonnet 5.5), one date, three runs per Claude approach.
+- Not independently validated by clinicians; the checker is wording-based and cannot judge whether a summary misleads.
 - Our critical-elements list is a hypothesis.
 - Not a medical device and must never be used on real patients.
 
