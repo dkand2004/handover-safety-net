@@ -4,15 +4,15 @@ Sonnet 5.5 for all Claude arms. Rule-based arms have one deterministic run. Clau
 
 ## 1. Headline (critical facts = 95 over the 18 notes; all facts = 199)
 
-| arm | runs | critical kept (mean, range) | all kept (mean) | altered | summaries over word budget (per run) | candidate mislabels (per run) |
-|---|---|---|---|---|---|---|
-| baseline (rules) | 1 | 86.0 / 95 (86) | 178.0 / 199 | 3 | 0 | 0 |
-| locked block only | 1 | 75.0 / 95 (75) | 142.0 / 199 | 0 | 0 | 0 |
-| Claude-only | 3 | 93.0 / 95 (92-94) | 191.7 / 199 | 0 | 7, 4, 6 | 4, 5, 7 |
-| Hybrid | 3 | 93.3 / 95 (93-94) | 189.7 / 199 | 0 | 3, 4, 4 | 2, 2, 2 |
-| Claude, minimal prompt | 1 | 89.0 / 95 (89) | 185.0 / 199 | 0 | 2 | 1 |
+| arm | runs | critical kept, STRICT (mean, range) | critical kept, LENIENT (mean) | all kept, strict (mean) | altered | summaries over word budget (per run) | candidate mislabels (per run) |
+|---|---|---|---|---|---|---|---|
+| baseline (rules) | 1 | 86.0 / 95 (86) | 86.0 / 95 | 178.0 / 199 | 3 | 0 | 0 |
+| locked block only | 1 | 75.0 / 95 (75) | 76.0 / 95 | 142.0 / 199 | 0 | 0 | 0 |
+| Claude-only | 3 | 93.0 / 95 (92-94) | 94.3 / 95 | 191.7 / 199 | 0 | 7, 4, 6 | 4, 5, 7 |
+| Hybrid | 3 | 93.3 / 95 (93-94) | 94.3 / 95 | 189.7 / 199 | 0 | 3, 4, 4 | 2, 2, 2 |
+| Claude, minimal prompt | 1 | 89.0 / 95 (89) | 90.0 / 95 | 185.0 / 199 | 0 | 2 | 1 |
 
-Over-budget counts are of 18 summaries per run. 'Candidate mislabels' counts a heuristic (a 'Not documented:' statement whose own text does not say it is not documented); a human must confirm them.
+LENIENT = the same strict scores, except that the four 'latest Q-ADDS' facts (N08-F1, N09-F3, N10-F1, N15-F4) count as kept when the last number of a Q-ADDS sentence equals the latest score (rule applied identically to every arm). Over-budget counts are of 18 summaries per run. 'Candidate mislabels' counts a heuristic (a 'Not documented:' statement whose own text does not say it is not documented); a human must confirm them.
 
 ## 2. Which facts each arm loses (any run), by category
 
