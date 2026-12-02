@@ -22,31 +22,36 @@ Critical facts kept, out of 95 (strict scoring; Claude arms ran 3 times each):
 
 ![Bar chart of critical facts kept by approach: locked block only 75, rule-based baseline 86, Claude with a minimal prompt 89, Claude-only 93.0 (range 92 to 94), Hybrid 93.3 (range 93 to 94), all out of 95.](results/critical_facts_by_arm.png)
 
-| Approach | Critical kept (strict) | Critical kept (lenient\*) | All facts kept (of 199) | Summaries over word limit (per run) |
-|---|---|---|---|---|
-| Locked block only | 75 | 76 | 142 | 0 |
-| Rule-based baseline | 86 | 86 | 178 | 0 |
-| Claude, minimal prompt | 89 | 90 | 185 | 2 |
-| **Claude-only** | **93.0** (92 to 94) | **94.3** | 191.7 | 7, 4, 6 |
-| **Hybrid** | **93.3** (93 to 94) | **94.3** | 189.7 | 3, 4, 4 |
+| Approach | Critical kept (strict) | Critical kept (lenient\*) | Critical kept (after review\*\*) | All facts kept (of 199) | Summaries over word limit (per run) |
+|---|---|---|---|---|---|
+| Locked block only | 75 | 76 | 76 | 142 | 0 |
+| Rule-based baseline | 86 | 86 | 86 | 178 | 0 |
+| Claude, minimal prompt | 89 | 90 | 91 | 185 | 2 |
+| **Claude-only** | **93.0** (92 to 94) | **94.3** | **95.0** | 191.7 | 7, 4, 6 |
+| **Hybrid** | **93.3** (93 to 94) | **94.3** | **94.3** | 189.7 | 3, 4, 4 |
 
-\*Lenient: four "latest Q-ADDS" facts count as kept when the last number in a Q-ADDS sentence is the latest score (the strict check missed trends such as "0, 2, 5, 10"). The same rule is applied to every approach. Full tables: [`results/comparison.md`](results/comparison.md).
+\*Lenient: four "latest Q-ADDS" facts count as kept when the last number in a Q-ADDS sentence is the latest score (the strict check missed trends such as "0, 2, 5, 10"). The same rule is applied to every approach. \*\*After review: lenient scoring plus the two checker flags the author overturned in the clinical review (see below), applied to every run whose summary has the same content, so an estimate. Full tables: [`results/comparison.md`](results/comparison.md).
 
 **What I found**
 1. **Rules alone protect structured fields but not meaning.** The baseline kept every allergy and last-given time, but altered three critical facts: it copied a stale "full resuscitation" entry, and it turned two "suspected" diagnoses into plain statements.
 2. **The prompt matters.** With a one-line prompt Claude lost doses, last-given times and Q-ADDS values (89 against 93 of 95).
-3. **Locking did not improve accuracy with this model.** Hybrid and Claude-only are tied within run-to-run noise (about 4 to 5 of 199 facts change outcome between runs). Locking did shorten summaries (over the limit 3 to 4 times per run, against 4 to 7) and removed some mislabelled "not documented" lines.
+3. **Locking did not improve accuracy with this model.** Hybrid and Claude-only are within run-to-run noise on the checker (about 4 to 5 of 199 facts change outcome between runs), and after the author's review Claude-only is slightly ahead (95.0 against 94.3 of 95). Locking did shorten summaries (over the limit 3 to 4 times per run, against 4 to 7) and removed some mislabelled "not documented" lines.
 4. **The lock had a design gap.** It did not lock the reason for admission, so the hybrid lost "LEFT hip" in 2 of 3 runs on one note, which Claude-only never did.
 5. **The checker cannot see everything.** Reading the summaries by hand showed Claude sometimes put documented facts under a "Not documented:" label (for example a high falls risk). That passes the checker but could mislead a reader, so a human review of flagged and sampled items is part of the method.
 
 ## Human review
-_In progress: the author is reviewing 49 flagged and randomly sampled items (`results/human_review_sheet.md`). Outcomes will be added here._
+The author checked all 49 flagged and sampled items against the original notes (`results/human_review_outcomes.md`, completed sheet in `results/human_review_sheet_completed.md`):
+- **Facts the checker scored as not kept:** 13 of 16 upheld, 2 overturned (the checker was too strict about equivalent wording: dysphagia level numbers, and AF on warfarin while warfarin is held), 1 unsure.
+- **Possible wrong "Not documented:" labels:** all 17 were real mislabels, in both the Claude-only and hybrid arms.
+- **Random sample of facts scored as kept:** 16 of 16 confirmed correct.
+- **Two flaws in the test material were found:** an oxycodone timeline in N07 that does not fit a 4-hourly order, and an ambiguous "latest" SpO2 in N15. Both are recorded as limitations and the notes were left unchanged, because every run used them.
 
 ## Limits (please read)
 - **18 synthetic notes, one model, one run date (1 Dec 2026).** A prototype and a method, not evidence about real wards.
 - **The notes were built to contain traps**, and the answer keys, prompt and checker were designed by the same people, so scores are probably optimistic.
 - **The checker is wording-based**: it can miss correct paraphrases (hence strict and lenient numbers) and cannot judge whether a summary misleads.
 - **Clinical wording was reviewed by the author, not independently validated.** The 40% word limit was a design choice.
+- The review was done by one person (the author). Two of the 18 notes contain small timing or wording flaws found during review (see above).
 - Nothing here measures whether clinicians find the summaries useful.
 
 ## Safety, privacy and ethics

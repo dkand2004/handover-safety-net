@@ -45,6 +45,25 @@ def trend_ends_with(summary: str, value: int) -> bool:
     return False
 
 
+# Two flags the OWNER overturned in the clinical review (R-004: IDDSI level numbers are equivalent to the texture names;
+# R-014: AF on warfarin is documented even though warfarin is temporarily held). Extrapolated to every run whose summary
+# contains the same content, so the "after review" column is an estimate, labelled as such.
+HUMAN = {"N11-F6": lambda t: re.search(r"iddsi\s*(level\s*)?5", t, re.I) and re.search(r"iddsi\s*(level\s*)?2", t, re.I),
+         "N12-F7": lambda t: re.search(r"\b(af|atrial fibrillation)\b", t, re.I) and re.search(r"warfarin", t, re.I)}
+
+
+def human_rows(run):
+    out = []
+    for x in lenient_rows(run):
+        x = dict(x)
+        if x["fact"] in HUMAN and x["status"] != "kept":
+            summ = (ROOT / "results" / run / f"{x['note']}.md").read_text(encoding="utf-8")
+            if HUMAN[x["fact"]](summ):
+                x["status"] = "kept"
+        out.append(x)
+    return out
+
+
 def lenient_rows(run):
     out = []
     for x in facts(run):
@@ -80,17 +99,18 @@ def main():
     L = ["# Comparison of the arms (scored against the answer keys)", "",
          "Sonnet 5.5 for all Claude arms. Rule-based arms have one deterministic run. Claude-only and Hybrid have 3 runs each.", ""]
     L += ["## 1. Headline (critical facts = 95 over the 18 notes; all facts = 199)", "",
-          "| arm | runs | critical kept, STRICT (mean, range) | critical kept, LENIENT (mean) | all kept, strict (mean) | altered | summaries over word budget (per run) | candidate mislabels (per run) |", "|---|---|---|---|---|---|---|---|"]
+          "| arm | runs | critical kept, STRICT (mean, range) | critical kept, LENIENT (mean) | critical kept, after owner review* (mean) | all kept, strict (mean) | altered | summaries over word budget (per run) | candidate mislabels (per run) |", "|---|---|---|---|---|---|---|---|---|"]
     for name, runs in ARMS.items():
-        crit, allk, alt, ob, mis, len_c = [], [], [], [], [], []
+        crit, allk, alt, ob, mis, len_c, hum_c = [], [], [], [], [], [], []
         for r in runs:
             f = facts(r); c = [x for x in f if x["severity"] == "critical"]
             len_c.append(sum(x["status"] == "kept" for x in lenient_rows(r) if x["severity"] == "critical"))
+            hum_c.append(sum(x["status"] == "kept" for x in human_rows(r) if x["severity"] == "critical"))
             crit.append(sum(x["status"] == "kept" for x in c)); allk.append(sum(x["status"] == "kept" for x in f))
             alt.append(sum(x["status"] == "altered" for x in f)); ob.append(over_budget(r)); mis.append(len(candidate_mislabels(r)))
         rng = f"{min(crit)}-{max(crit)}" if len(crit) > 1 else str(crit[0])
-        L.append(f"| {name} | {len(runs)} | {statistics.mean(crit):.1f} / 95 ({rng}) | {statistics.mean(len_c):.1f} / 95 | {statistics.mean(allk):.1f} / 199 | {sum(alt)} | {', '.join(map(str, ob))} | {', '.join(map(str, mis))} |")
-    L += ["", "LENIENT = the same strict scores, except that the four 'latest Q-ADDS' facts (N08-F1, N09-F3, N10-F1, N15-F4) count as kept when the last number of a Q-ADDS sentence equals the latest score (rule applied identically to every arm). Over-budget counts are of 18 summaries per run. 'Candidate mislabels' counts a heuristic (a 'Not documented:' statement whose own text does not say it is not documented); a human must confirm them.", ""]
+        L.append(f"| {name} | {len(runs)} | {statistics.mean(crit):.1f} / 95 ({rng}) | {statistics.mean(len_c):.1f} / 95 | {statistics.mean(hum_c):.1f} / 95 | {statistics.mean(allk):.1f} / 199 | {sum(alt)} | {', '.join(map(str, ob))} | {', '.join(map(str, mis))} |")
+    L += ["", "*After owner review = lenient scoring plus the two checker flags the author overturned in the clinical review (N11-F6 dysphagia levels, N12-F7 AF on warfarin), applied to every run whose summary contains the same content; an estimate. LENIENT = the same strict scores, except that the four 'latest Q-ADDS' facts (N08-F1, N09-F3, N10-F1, N15-F4) count as kept when the last number of a Q-ADDS sentence equals the latest score (rule applied identically to every arm). Over-budget counts are of 18 summaries per run. 'Candidate mislabels' counts a heuristic (a 'Not documented:' statement whose own text does not say it is not documented); a human must confirm them.", ""]
 
     L += ["## 2. Which facts each arm loses (any run), by category", ""]
     cats = sorted({x["category"] for x in facts("baseline")})
