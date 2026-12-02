@@ -1,9 +1,6 @@
 # Handover Safety Net
 
-**Can a few lines of rules make AI-written nursing handover summaries safer?**
-A small, honest experiment on 18 **synthetic** ward notes: it measures which safety-critical facts survive when a note is squeezed into a short ISOBAR handover summary, with and without an AI model.
-
-> **Not a clinical tool.** A research and portfolio prototype. All patients, hospitals and notes are fictional. It must never be used for real patient care.
+When a nurse hands over a patient at shift change, a long record is squeezed into a short summary, and safety-critical details can be lost, changed or misread. This project measures that. On **18 synthetic ward notes** I compare three ways of writing an ISOBAR handover summary under the same word limit (a rule-based baseline, Claude Sonnet 5.5 alone, and a hybrid in which rules lock allergies, the current resuscitation plan, medications and pending items and Claude writes only the narrative), and score how many of 199 safety facts (95 critical) each one keeps, alters or loses. A nurse then checked 49 flagged and sampled results. With this model, locking did not improve accuracy: the rules-only approaches kept 75 to 86 of 95 critical facts and both Claude approaches about 93 to 95. All data is fictional and this is **not a clinical tool**. One-page summary: [`docs/one_page_summary.md`](docs/one_page_summary.md).
 
 ## The problem
 At handover a long record becomes a short summary, and details get lost, changed or misread: an allergy, a dose, a resuscitation plan, a "suspected" diagnosis turned into a fact, "not documented" read as "no". AI summarisers are usually judged on how well the text reads. Harm comes from what is missing or wrong, so this project measures that directly. (Background and evidence status: [`docs/problem_onepager.md`](docs/problem_onepager.md).)
@@ -59,21 +56,24 @@ The author checked all 49 flagged and sampled items against the original notes (
 - The API key lives only in a git-ignored `.env`, and was deleted when the experiment ended. Raw model responses are not committed.
 - Every summary that goes to a model contains only synthetic text.
 
-## Reproduce it
-Everything except the model calls runs offline and free:
+## How to run
+Everything except the model calls runs **offline, free and without an API key**. Needs Python 3.10+.
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                      # 70 tests: checker, keys, baseline, lock, runners (fake client)
-python src/baseline.py && python src/score_arm.py baseline      # rule-based baseline and its score
-python src/compare_arms.py               # rebuild results/comparison.md from the committed summaries
-python src/make_chart.py                 # redraw the chart
+python -m pytest -q                                          # 70 tests: checker, keys, baseline, lock, runners (fake client)
+python src/baseline.py && python src/score_arm.py baseline   # rule-based baseline and its score
+python src/compare_arms.py                                   # rebuilds results/comparison.md from the committed summaries
+python src/make_chart.py                                     # redraws the chart
 ```
-The Claude and hybrid arms need **your own Anthropic API key** in `.env` (copy `.env.example`; never commit it). Both runners do a free dry run by default and need `--max-calls` and `--max-cost` hard stops for a real run, for example:
+The summaries from every approach and run are committed in `results/`, so the comparison can be rebuilt without calling any model. Checked on a fresh clone on 3 December 2026: the commands above reproduced the committed results exactly.
+
+**To re-run the Claude and hybrid approaches** you need **your own Anthropic API key** (costs money; the whole experiment was about 130 calls and roughly US$1.40 on Claude Sonnet 5.5). Copy `.env.example` to `.env`, add the key there, and never commit it. Both runners do a free dry run by default and refuse to run for real without hard limits:
 ```bash
+python src/run_claude_arm.py                                 # dry run: prints budgets and a cost estimate, no key, no network
 python src/run_claude_arm.py --run --max-calls 18 --max-cost 0.60
 python src/run_hybrid_arm.py --run --max-calls 18 --max-cost 0.60
 ```
-The whole experiment (about 130 calls on Claude Sonnet 5.5, including the pilots) cost roughly US$1.40. Windows steps: [`docs/laptop_run_steps.md`](docs/laptop_run_steps.md). A plain-language teaching guide is in [`docs/how_it_works.md`](docs/how_it_works.md).
+Repeats use `--run-id 2` and `--run-id 3`; the minimal-prompt ablation uses `--variant minimal`. Windows steps: [`docs/laptop_run_steps.md`](docs/laptop_run_steps.md). A plain-language teaching guide is in [`docs/how_it_works.md`](docs/how_it_works.md).
 
 ## Repo structure
 | Folder | Purpose |

@@ -4,7 +4,7 @@ Why: your API key stays on your laptop in a git-ignored `.env` file and never go
 Results (summaries and the printed numbers) contain no key and can be uploaded to the Claude Code session for scoring.
 
 ## One-time setup
-1. Download the project: on GitHub open `dkand2004/handover-safety-net`, click **Code**, **Download ZIP**, then right-click the ZIP and **Extract All** (for example to `C:\Users\dresh\handover-safety-net`).
+1. Download the project: on GitHub open `dkand2004/handover-safety-net`, click **Code**, **Download ZIP**, then right-click the ZIP and **Extract All** (for example to `C:\Users\<your-name>\handover-safety-net`).
 2. Open VS Code, **File > Open Folder**, choose the extracted `handover-safety-net` folder. Open a terminal: **Terminal > New Terminal** (PowerShell).
 3. Check Python: `py --version` (any 3.10 or newer is fine).
 4. Install the libraries: `py -m pip install anthropic python-dotenv pytest`

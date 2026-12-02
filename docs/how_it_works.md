@@ -119,7 +119,7 @@ Identification and Observation, which matter for patient safety (stale observati
 handed over).
 
 **Is this safe to use in a hospital?** No. It is a prototype on synthetic data. A real system would need clinical
-governance, privacy assessment and, in Australia, possibly regulation as a medical device by the TGA.
+governance, privacy assessment and, in Australia, possibly medical-device regulation (not assessed here).
 
 **How do you know your critical elements are the right ones?** I don't. The OSSIE Guide itself says the evidence on
 which handover items matter most is limited. The list is my reasoned hypothesis from the literature and my

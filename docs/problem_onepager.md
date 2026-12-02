@@ -1,4 +1,4 @@
-# Problem one-pager (DRAFT: sources partly unverified, see "Evidence status")
+# Problem one-pager: handover failure modes and evidence (background; the one-page summary is `one_page_summary.md`)
 
 ## The problem
 When care passes between clinicians (shift change, ward transfer, theatre to ward), a large
@@ -88,7 +88,7 @@ Ambient audio capture, integration with a real electronic medical record (for ex
 
 ## Governance and ethics
 - **Synthetic data only.** No real notes, patients, staff or hospitals.
-- **Not for clinical use.** Software that summarises clinical data may be regulated as a medical device (in Australia, by the TGA). This prototype is not, and must not be used clinically.
+- **Not for clinical use.** Software that summarises clinical data may be subject to medical-device regulation (not assessed for this project). This prototype must not be used clinically.
 - **Privacy:** only synthetic notes may be sent to an external AI service; no real record ever.
 - **Human review remains essential.** Real-world use would need clinical governance, privacy assessment and approval, none of which this project has.
 
