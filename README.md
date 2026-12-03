@@ -1,12 +1,12 @@
 # Handover Safety Net
 
-When a nurse hands over a patient at shift change, a long record is squeezed into a short summary, and safety-critical details can be lost, changed or misread. This project measures that. On **18 synthetic ward notes** I compare three ways of writing an ISOBAR handover summary under the same word limit (a rule-based baseline, Claude Sonnet 5.5 alone, and a hybrid in which rules lock allergies, the current resuscitation plan, medications and pending items and Claude writes only the narrative), and score how many of 199 safety facts (95 critical) each one keeps, alters or loses. A nurse then checked 49 flagged and sampled results. With this model, locking did not improve accuracy: the rules-only approaches kept 75 to 86 of 95 critical facts and both Claude approaches about 93 to 95. All data is fictional and this is **not a clinical tool**. One-page summary: [`docs/one_page_summary.md`](docs/one_page_summary.md).
+When a nurse hands over a patient at shift change, a long record is squeezed into a short summary, and safety-critical details can be lost, changed or misread. This project measures that. On **18 synthetic ward notes** I compare three ways of writing an ISOBAR handover summary under the same word limit (a rule-based baseline, Claude Sonnet 5.5 alone, and a hybrid in which rules lock allergies, the current resuscitation plan, medications and pending items and Claude writes only the narrative), and score how many of 199 safety facts (95 critical) each one keeps, alters or loses. I then checked 49 flagged and sampled results by hand. With this model, locking did not improve accuracy: the rules-only approaches kept 75 to 86 of 95 critical facts and both Claude approaches about 93 to 95. All data is fictional and this is **not a clinical tool**. One-page summary: [`docs/one_page_summary.md`](docs/one_page_summary.md).
 
 ## The problem
 At handover a long record becomes a short summary, and details get lost, changed or misread: an allergy, a dose, a resuscitation plan, a "suspected" diagnosis turned into a fact, "not documented" read as "no". AI summarisers are usually judged on how well the text reads. Harm comes from what is missing or wrong, so this project measures that directly. (Background and evidence status: [`docs/problem_onepager.md`](docs/problem_onepager.md).)
 
 ## What I built
-- **18 synthetic ward notes** in an Australian (Queensland-style) ward-note format, each built around one or more known handover failure modes (wrong side, stale resuscitation plan, withheld anticoagulant, unsafe abbreviation, pending result, and so on). Two were written by the author from nursing practice; 16 were drafted with Claude's help and reviewed by the author. Coverage of the 13 failure modes is in [`docs/scenario_plan.md`](docs/scenario_plan.md).
+- **18 synthetic ward notes** in an Australian (Queensland-style) ward-note format, each built around one or more known handover failure modes (wrong side, stale resuscitation plan, withheld anticoagulant, unsafe abbreviation, pending result, and so on). Two were written by me from nursing practice; 16 were drafted with Claude's help and reviewed by me. Coverage of the 13 failure modes is in [`docs/scenario_plan.md`](docs/scenario_plan.md).
 - **An answer key per note** (199 facts, 95 of them critical) and an automatic **checker** that scores each fact as *kept*, *altered* or *lost*. It checks doses exactly (with unit), keeps "suspected" marked suspected, lets the most recent entry win, flags invented numbers and unsafe notation such as `U` for units, and is covered by 70 tests.
 - **Three ways to write the summary**, all held to the same word limit (40% of the note):
   1. **Rule-based baseline**: fixed rules copy what the note says, within the word limit.
@@ -27,17 +27,17 @@ Critical facts kept, out of 95 (strict scoring; Claude arms ran 3 times each):
 | **Claude-only** | **93.0** (92 to 94) | **94.3** | **95.0** | 191.7 | 7, 4, 6 |
 | **Hybrid** | **93.3** (93 to 94) | **94.3** | **94.3** | 189.7 | 3, 4, 4 |
 
-\*Lenient: four "latest Q-ADDS" facts count as kept when the last number in a Q-ADDS sentence is the latest score (the strict check missed trends such as "0, 2, 5, 10"). The same rule is applied to every approach. \*\*After review: lenient scoring plus the two checker flags the author overturned in the clinical review (see below), applied to every run whose summary has the same content, so an estimate. Full tables: [`results/comparison.md`](results/comparison.md).
+\*Lenient: four "latest Q-ADDS" facts count as kept when the last number in a Q-ADDS sentence is the latest score (the strict check missed trends such as "0, 2, 5, 10"). The same rule is applied to every approach. \*\*After review: lenient scoring plus the two checker flags I overturned in my review (see below), applied to every run whose summary has the same content, so an estimate. Full tables: [`results/comparison.md`](results/comparison.md).
 
 **What I found**
 1. **Rules alone protect structured fields but not meaning.** The baseline kept every allergy and last-given time, but altered three critical facts: it copied a stale "full resuscitation" entry, and it turned two "suspected" diagnoses into plain statements.
 2. **The prompt matters.** With a one-line prompt Claude lost doses, last-given times and Q-ADDS values (89 against 93 of 95).
-3. **Locking did not improve accuracy with this model.** Hybrid and Claude-only are within run-to-run noise on the checker (about 4 to 5 of 199 facts change outcome between runs), and after the author's review Claude-only is slightly ahead (95.0 against 94.3 of 95). Locking did shorten summaries (over the limit 3 to 4 times per run, against 4 to 7) and removed some mislabelled "not documented" lines.
+3. **Locking did not improve accuracy with this model.** Hybrid and Claude-only are within run-to-run noise on the checker (about 4 to 5 of 199 facts change outcome between runs), and after my review Claude-only is slightly ahead (95.0 against 94.3 of 95). Locking did shorten summaries (over the limit 3 to 4 times per run, against 4 to 7) and removed some mislabelled "not documented" lines.
 4. **The lock had a design gap.** It did not lock the reason for admission, so the hybrid lost "LEFT hip" in 2 of 3 runs on one note, which Claude-only never did.
 5. **The checker cannot see everything.** Reading the summaries by hand showed Claude sometimes put documented facts under a "Not documented:" label (for example a high falls risk). That passes the checker but could mislead a reader, so a human review of flagged and sampled items is part of the method.
 
 ## Human review
-The author checked all 49 flagged and sampled items against the original notes (`results/human_review_outcomes.md`, completed sheet in `results/human_review_sheet_completed.md`):
+I checked all 49 flagged and sampled items against the original notes (`results/human_review_outcomes.md`, completed sheet in `results/human_review_sheet_completed.md`):
 - **Facts the checker scored as not kept:** 13 of 16 upheld, 2 overturned (the checker was too strict about equivalent wording: dysphagia level numbers, and AF on warfarin while warfarin is held), 1 unsure.
 - **Possible wrong "Not documented:" labels:** all 17 were real mislabels, in both the Claude-only and hybrid arms.
 - **Random sample of facts scored as kept:** 16 of 16 confirmed correct.
@@ -47,8 +47,8 @@ The author checked all 49 flagged and sampled items against the original notes (
 - **18 synthetic notes, one model, one run date (1 Dec 2026).** A prototype and a method, not evidence about real wards.
 - **The notes were built to contain traps**, and the answer keys, prompt and checker were designed by the same people, so scores are probably optimistic.
 - **The checker is wording-based**: it can miss correct paraphrases (hence strict and lenient numbers) and cannot judge whether a summary misleads.
-- **Clinical wording was reviewed by the author, not independently validated.** The 40% word limit was a design choice.
-- The review was done by one person (the author). Two of the 18 notes contain small timing or wording flaws found during review (see above).
+- **I reviewed the clinical wording; it was not independently validated.** The 40% word limit was a design choice.
+- The review was done by one person (me). Two of the 18 notes contain small timing or wording flaws found during review (see above).
 - Nothing here measures whether clinicians find the summaries useful.
 
 ## Safety, privacy and ethics
