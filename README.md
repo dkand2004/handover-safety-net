@@ -5,6 +5,8 @@ A small experiment on 18 fictional ward notes, checked partly by software and pa
 
 > **Not a clinical tool.** Every patient, hospital and note here is invented. This is a research and portfolio project and must never be used for real patient care. One-page summary: [`docs/one_page_summary.md`](docs/one_page_summary.md).
 
+**New to terms like ISOBAR, ARP, Q-ADDS or "lock"? Start with the [Glossary](#glossary).** Jump to: [In plain words](#in-plain-words) · [The five approaches](#the-five-approaches) · [Results](#results) · [Glossary](#glossary) · [How to run](#how-to-run)
+
 ## In plain words
 At shift change, a long record is squeezed into a short handover, and important details can get lost, changed or misread. AI can now write these summaries. That promises to save clinicians time and could help stop important patient details from being missed, but only if the summary keeps the right details. A summary that reads well can still leave out an allergy, turn "suspected" into "confirmed", or report an old resuscitation plan as current. So instead of asking "does it read well?", I asked **"which safety facts are still there, and still correct?"**
 
@@ -24,6 +26,8 @@ Australia's national guide to handover improvement (the OSSIE Guide, ACSQHC 2010
 6. **Checked 49 results by hand** against the original notes.
 
 ## The five approaches
+*Terms such as ISOBAR, ARP and Q-ADDS are explained in the [Glossary](#glossary).*
+
 | # | Approach | In plain words | Uses AI? | Why it is in the experiment |
 |---|---|---|---|---|
 | 1 | **Locked block only** | Copies a fixed set of safety items straight from the note's header, medication table and plan list (current resuscitation plan, allergies, weight, each medicine with its last-given time, uncertain diagnoses, pending items). Not a full summary. | No | Shows what plain copying can protect on its own, and is the "lock" used in approach 5 |
@@ -35,7 +39,7 @@ Australia's national guide to handover improvement (the OSSIE Guide, ACSQHC 2010
 Approaches 4 and 5 each ran three times. Everything fed to the AI is fictional.
 
 ## Results
-Critical facts kept, out of 95 (**higher is better**):
+Critical facts kept, out of 95 (**higher is better**). "Kept", "altered" and "lost" are defined in the [Glossary](#glossary):
 
 ![Bar chart of critical facts kept by approach: locked block only 75, rule-based baseline 86, Claude with minimal instructions 89, Claude-only 93.0 (range 92 to 94), Hybrid 93.3 (range 93 to 94), all out of 95.](results/critical_facts_by_arm.png)
 

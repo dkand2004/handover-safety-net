@@ -2,6 +2,8 @@
 
 **Fictional data only. A research and portfolio prototype, not a clinical tool.**
 
+*Terms such as ISOBAR, ARP, Q-ADDS and "lock" are explained in the [README glossary](../README.md#glossary).*
+
 ## The problem
 At shift change a long record is squeezed into a short handover. Australia's national guide to handover improvement (the OSSIE Guide, ACSQHC 2010) states that failures in clinical handover "have been identified as a major preventable cause of patient harm", and lists consequences such as delays in diagnosis and treatment, repeated tests, missed results, and incorrect treatment or medication errors. It also reports workplace research in which "old" or inaccurate observations were handed over. The WHO's 2007 Patient Safety Solutions on handover reports communication breakdown as the leading root cause of sentinel events reported to the Joint Commission (US) from 1995 to 2006. (Sources read directly; see `problem_onepager.md`. Both are historical.)
 
