@@ -7,6 +7,9 @@ A small experiment on 18 fictional ward notes, checked partly by software and pa
 
 **New to terms like ISOBAR, ARP, Q-ADDS or "lock"? Start with the [Glossary](#glossary).** Jump to: [In plain words](#in-plain-words) · [The five approaches](#the-five-approaches) · [Results](#results) · [Glossary](#glossary) · [How to run](#how-to-run)
 
+## Why I built this
+As a student nurse I witnessed two mishaps and near-misses in which important information did not reach the next clinician. In one, a patient's allergy was not recorded where it would be seen, so the team caring for the patient afterwards did not know about it. It showed me how a small gap at handover can put a patient at risk. I built this project to measure, with fictional data, which safety details survive when AI writes a handover summary. I think AI could save clinicians time and help stop important details being missed, but only if it keeps the right ones.
+
 ## In plain words
 At shift change, a long record is squeezed into a short handover, and important details can get lost, changed or misread. AI can now write these summaries. That promises to save clinicians time and could help stop important patient details from being missed, but only if the summary keeps the right details. A summary that reads well can still leave out an allergy, turn "suspected" into "confirmed", or report an old resuscitation plan as current. So instead of asking "does it read well?", I asked **"which safety facts are still there, and still correct?"**
 

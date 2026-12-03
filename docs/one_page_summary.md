@@ -9,6 +9,9 @@ At shift change a long record is squeezed into a short handover. Australia's nat
 
 Automatic summarisers are usually judged on how well the text reads. Fluent text can hide a missing allergy, a changed dose, a "suspected" diagnosis turned into a fact, or "not documented" read as "none". Those are the failures that cause harm, so this project measures them directly. (This reasoning is mine, not a published finding.)
 
+## Why I did it
+As a student nurse I witnessed two mishaps and near-misses in which important information did not reach the next clinician, including an allergy that was not recorded where the next team would see it. I wanted to measure, with fictional data, whether AI-written handover summaries keep the safety details that matter.
+
 ## What I built
 - **18 synthetic ward notes** in a Queensland-style format, each built around known handover failure modes (wrong side, stale resuscitation plan, withheld anticoagulant, unsafe abbreviation, pending result and others). Two were written by me from nursing practice; 16 were drafted with Claude's help and reviewed by me.
 - An **answer key** per note (199 facts, 95 critical) and an automatic **checker** that scores each fact as kept, altered or lost: doses must match exactly with their unit, "suspected" must stay suspected, the most recent entry must win. **70 tests.**
