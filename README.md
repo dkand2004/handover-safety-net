@@ -1,12 +1,12 @@
 # Handover Safety Net
 
-**Do the safety details survive when a computer writes the handover summary?**
+**Do the safety details survive when AI writes the handover summary?**
 A small experiment on 18 fictional ward notes, checked partly by software and partly by me.
 
 > **Not a clinical tool.** Every patient, hospital and note here is invented. This is a research and portfolio project and must never be used for real patient care. One-page summary: [`docs/one_page_summary.md`](docs/one_page_summary.md).
 
 ## In plain words
-At shift change, a long record is squeezed into a short handover, and important details can get lost, changed or misread. Computers can now write these summaries, and they usually read well. But a summary that reads well can still leave out an allergy, turn "suspected" into "confirmed", or report an old resuscitation plan as current. So instead of asking "does it read well?", I asked **"which safety facts are still there, and still correct?"**
+At shift change, a long record is squeezed into a short handover, and important details can get lost, changed or misread. AI can now write these summaries. That promises to save clinicians time and could help stop important patient details from being missed, but only if the summary keeps the right details. A summary that reads well can still leave out an allergy, turn "suspected" into "confirmed", or report an old resuscitation plan as current. So instead of asking "does it read well?", I asked **"which safety facts are still there, and still correct?"**
 
 I prepared 18 fictional ward notes (two written by me, sixteen drafted with AI help and reviewed by me), each with a trap built in (for example: the LEFT hip, not the right; a resuscitation plan that changed during the stay; an allergy field left blank). I then produced summaries in five different ways, gave all of them the same word limit, and counted how many safety facts each one kept. Finally I read 49 of the results myself, because software cannot judge everything.
 
